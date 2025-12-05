@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoonTracker - Portfolio Crypto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+</head>
+<body>
+   
+   
+   
+    <hr class="linea">
+    <h1 class="logomedio">MoonTracker</h1>
+    
+    <p class="Porta">Mis Portafolios</p>
+    
+    <!-- Boton para mostrar formulario (ahora es un link) -->
+    <a href="#crear-nuevo" class="MenuPorta-boton">
+        + NUEVO PORTAFOLIO
+    </a>
+    
+
+
+
+    <!-- Los container de las tarjetas de los portafolios creados  -->
+
+    <div class="portafolios-container">
+        {% if portafolios %}
+            {% for portafolio in portafolios %}
+            <div class="portafolio-tarjeta">
+                <h3 class="portafolio-titulo">{{ portafolio.nombre }}</h3>
+                <p class="fecha-cripto">Creado: {{ portafolio.fecha_creacion }}</p>
+                <p><strong class="cripto-texto">Criptos:</strong> 
+                   <span class="numero-cripto">{{ portafolio.criptos|length }}</span>
+                </p>
+
+
+
+
+                <!-- ESTO LLEVA A LOS DETALLES DEL PORTAFOLIO -->
+
+                <a href="#portafolio-{{ loop.index0 }}" class="boton-detalles">
+                    Ver Detalles ↓
+                </a>
+                <form action="/eliminar_portafolio/{{ loop.index0 }}" method="POST" class="from-elimiar-portafolio">
+                    <button type="submit" class="boton-eliminar-portafolio">
+                        Eliminar
+                    </button>
+                </form>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="mensaje-sin-portafolio">
+                No tienes portafolios. ¡Crea uno nuevo!
+            </p>
+        {% endif %}
+    </div>
+
+    <hr class="linea2">
+
+
+
+
+
+
+
+    <!-- ACA SE CREA UN NUEVO PORTAFOLIO-->
+    <div class="crear-portafolio-container" id="crear-nuevo">
+        <h2 class="crear-portafolio-titulo"> 
+            <span class="el-mas"></span> Crear Nuevo Portafolio
+        </h2>
+
+        <form action="/crear_portafolio" method="POST" class="nombre-del-porta">
+            <label class="form-label">NOMBRE DEL PORTAFOLIO:</label>
+            <input 
+                type="text"
+                name="nombre"
+                class="form-input"
+                placeholder=" Ej: Mi Portafolio Principal"
+                maxlength="20"
+                required
+            >   
+            <p class="from-caracteres20">máximo 20 caracteres</p>
+            
+            <div class="botones-del-container">
+                <button type="submit" class="botones-crear-portafolio">Crear Portafolio</button>
+    
+            </div>
+        </form>
+    </div>
+
+
+
+
+
+
+
+
+    <!-- seccion de Detalles de cada Portafolio -->
+    {% for portafolio in portafolios %}
+    <div class="portafolio-detalle" id="portafolio-{{ loop.index0 }}">
+        <h1 class="tabla_titulo">{{ portafolio.nombre }}</h1>
+
+        <form action="/agregar/{{ loop.index0 }}" method="POST" class="form-agregar-cripto-tabla">
+            <input type="text" name="nombre" placeholder="Nombre Cripto (ej: bitcoin)" 
+                   required class="input-nombre-cripto">
+            <input type="number" step="any" name="cantidad" placeholder="cantidad" 
+                   required class="input-cantidad-cripto">
+            <input type="number" step="any" name="precio_compra" placeholder="Precio de Compra" 
+                   required class="input-precio-compra-cripto">
+            <button type="submit" class="boton-agregar-tabla">
+                Agregar
+            </button>
+        </form>
+        
+        {% if portafolio.criptos%}
+        {% set portafolio_index = loop.index0 %}
+        <table class="tabla-portafolio">
+            <thead>
+                <tr>
+                    <th>Cripto</th>
+                    <th>cantidad</th>
+                    <th>Precio de Compra</th>
+                    <th>Precio Actual</th>
+                    <th>Ganancia / Pérdida</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cripto in portafolio.criptos %}
+                <tr class="fila">
+                    <td class="tb-nombre">{{ cripto.nombre|upper }}</td>
+                    <td class="tb-cantidad">{{ cripto.cantidad }}</td>
+                    <td class="tb-precio-compra">${{ "%.2f"|format(cripto.precio_compra) }}</td>
+                    <td class="tb-precio-actual">
+                        ${{ "%.2f"|format(cripto.precio_actual) }}
+                    </td>
+                    <td class="tb-ganancia" 
+                        style="color: {% if cripto.ganancia.valor >= 0 %}#00ff00{% else %}#ff0000{% endif %}; font-weight: bold;">
+                        {% if cripto.ganancia.valor >= 0 %}+{% endif %}
+                        ${{ "%.2f"|format(cripto.ganancia.valor) }} 
+                        ({{ "%.2f"|format(cripto.ganancia.porcentaje) }}%)
+                    </td>
+                    <td class="tb-accion">                     
+                        <form action="/eliminar/{{ portafolio_index }}/{{ loop.index0 }}" method="POST"
+                              onsubmit="return confirm('¿Eliminar esta cripto?');">
+                            <button type="submit" class="boton-eliminar-portafolio">Eliminar</button>
+                        </form>
+                    </td>                                      
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="portafolio-sincripto-agregar">
+            No hay criptos en este portafolio. ¡Agrega una!
+        </p>
+        {% endif %}
+        
+
+
+
+        <!-- boton para volver arriba -->
+        <div style="text-align: center; margin: 30px 0;">
+            <a href="#" class="boton-volver-arriba">
+                ↑ Volver arriba
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+
+</body>
+</html>

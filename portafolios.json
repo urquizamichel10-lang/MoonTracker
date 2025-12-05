@@ -1,0 +1,33 @@
+[
+    {
+        "nombre": "xd",
+        "fecha_creacion": "2025-11-13 16:49",
+        "criptos": [
+            {
+                "nombre": "sui",
+                "cantidad": 1.0,
+                "precio_compra": 1.0
+            },
+            {
+                "nombre": "xrp",
+                "cantidad": 1.0,
+                "precio_compra": 10.0
+            },
+            {
+                "nombre": "bitcoin",
+                "cantidad": 1.0,
+                "precio_compra": 1.0
+            }
+        ]
+    },
+    {
+        "nombre": "asfa",
+        "fecha_creacion": "2025-11-13 16:50",
+        "criptos": []
+    },
+    {
+        "nombre": "axd xd ",
+        "fecha_creacion": "2025-11-13 16:52",
+        "criptos": []
+    }
+]

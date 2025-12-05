@@ -1,0 +1,481 @@
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(90deg, #a145d6, #992b81) ;
+}
+
+.linea {
+  border: none;
+  border-top: 1px solid #4b0505;
+  margin: 120px 0 35px 0;;
+}
+
+
+.logomedio {
+    position: absolute;
+    top: -2.5%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 80px;
+    font-weight: bold;
+    color: #4b0505;
+    text-align: center;
+    z-index: 12;
+
+    /* DEGRADE DEL TITULOOOOO */
+    background: linear-gradient(90deg, #c58181, #db7ed4, #c687d6, #c05fab, #d16fc1, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    text-shadow: 
+    0 0 10px rgba(255, 0, 255, 0.5),
+    0 0 20px rgba(219, 126, 212, 0.1),
+    0 0 30px rgba(198, 135, 214, 0.3);
+}
+
+
+.Porta {
+    margin: 40px auto;
+    text-align: left;
+    font-size: 50px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 15px #ff00ff, 0 0 25px #ff66ff;
+    margin-bottom: 40px;
+    
+}
+
+
+/* ESTE ES EL BOTON QUE ESTA A LA DERECHA ROSA QUE TE TEPEA A CREAR UN PORTAFOLIO */
+.MenuPorta-boton {
+    position: absolute;
+    top: 22%;
+    right: 2.8%;
+    transform: translateY(-50%);  
+
+    /* texto de adentro del cuadrado */
+    font-size: clamp(15px, 2vw, 25px);
+    font-weight: bold;         
+    color: #ffffff;  
+    
+    
+    background: linear-gradient(90deg, #ff00ff, #d16fc1, #c05fab, #c687d6, #db7ed4, #c58181); 
+    padding: clamp(15px, 2vw, 30px) clamp(20px, 3vw , 40px); 
+
+
+    border: none; 
+    border-radius: 20px; 
+    box-shadow : 0 4px 15px rgba(255, 0, 0, 0.4); 
+    text-align: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: background-color 0.3s  ease;
+    white-space: nowrap; 
+}
+
+
+/* ESTE ES EL BOTON QUE ESTA A LA DERECHA ROSA QUE TE TEPEA A CREAR UN PORTAFOLIO */
+.MenuPorta-boton:hover {
+    background: linear-gradient(90deg, #c58181, #db7ed4, #c687d6, #c05fab, #d16fc1, #ff00ff); 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/*------------------------------------------------------------------------------- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* organizar las  tarjetas de portafolio en filas y columnas */
+
+
+
+.portafolios-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 130px;
+    justify-content: flex-start; 
+    align-items: flex-start;
+}
+
+/* estilo de cada tarjeta de portafolio */
+.portafolio-tarjeta {
+    background: linear-gradient(135deg, #e8b4e8, #d4a5da);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 1);
+    min-width: 300px;
+    max-width: 400px;
+    flex : 1 1 300px;
+    padding: 30px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.portafolio-tarjeta p {
+    color: #ffffff;
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+.portafolio-tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+.boton-detalles {
+    background: linear-gradient(135deg, #ff00ff, #d16fc1, #c05fab, #c687d6, #db7ed4, #c58181);
+    color: #ffffff;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s ease;
+    white-space: nowrap;   
+}
+
+.boton-detalles:hover {
+    background: linear-gradient(135deg, #c58181, #db7ed4, #c687d6, #c05fab, #d16fc1, #ff00ff);
+
+}
+
+.portafolio-titulo {
+    background: linear-gradient(90deg, #c58181, #db7ed4, #c687d6, #c05fab, #d16fc1, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 35px;
+    margin-bottom: 10px;
+
+    text-shadow: 
+    0 0 10px rgba(255, 0, 255, 0.2),
+    0 0 20px rgba(219, 126, 212, 0.1),
+    0 0 30px rgba(198, 135, 214, 0.3);
+
+}
+
+.fecha-cripto {
+    color:#4b0000 !important;
+    font-size: 25px;
+    text-align: left;
+}
+
+.cripto-texto {
+    background: linear-gradient(90deg, #c58181, #db7ed4, #c687d6, #c05fab, #d16fc1, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 25px;
+    margin-bottom: 10px;
+
+}
+
+.numero-cripto {
+    background: linear-gradient(90deg, #ff00ff,  #d16fc1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+
+
+.boton-detalles{
+    display:inline-block;
+    padding:10px 16px;
+    font-weight:600;
+    text-decoration:none;
+    cursor:pointer;
+}
+
+.form-eliminar-portafolio{
+    display:inline;
+}
+
+
+.boton-eliminar-portafolio{
+    margin-top: 10px;
+    background: linear-gradient(135deg, #ff0000, #b43939, #000000);
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:7px;
+    cursor:pointer;
+}
+
+.mensaje-sin-portafolio {
+    color:#3d0000;
+    font-size: 40px;
+    text-align:center;
+    width:100%;
+}   
+
+
+
+
+
+/* linea 2 padre */
+.linea2 {
+    margin: 50px auto;
+    border: none;
+    height: 1px;
+    background-color: #ff0278;
+    width: 100%;
+}
+
+
+
+/* ACA VAN LOS CONTAINERS DE LOS PORTAFOLIOS CREADOS  */
+
+.crear-portafolio-container {
+   padding: 40px;
+   max-width: 800px;
+   margin: 0 auto;
+}
+
+.crear-portafolio-titulo {
+    font-size: 36px;
+    color: #2d3748;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.el-mas {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.nombre-del-porta {
+    background: linear-gradient(135deg, #e8b4e8, #d4a5da);
+    border-radius: 15px;
+    padding: 40px; 
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-label {
+    display: block;
+    font-size: 14px; 
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 16px;
+    border: 2px solid #5e5656e3;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.form-input:focus {
+    border-color: #7c3aed;
+}
+
+.from-caracteres20 {
+    color: #718096;
+    font-size: 14px;
+    margin-top: 10px;
+    margin-bottom: 30px;
+    text-align: left;
+    
+}
+
+.botones-del-container {
+    display: flex;
+    gap: 20px;
+}
+
+
+.botones-crear-portafolio {
+    flex: 1;
+    background: linear-gradient(90deg, #c58181, #db7ed4, #c687d6, #c05fab, #d16fc1, #ff00ff);
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    text-shadow: 
+    0 0 10px rgba(255, 0, 255, 0.5),
+    0 0 20px rgba(219, 126, 212, 0.1),
+    0 0 30px rgba(198, 135, 214, 0.3);
+
+}
+
+.botones-del-container:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+}
+
+
+
+.botones-cancelar:hover {
+    background-color: #475569;
+}
+
+
+/* Estilo para la tabla dinamica ----------------------------------------------------------------------------------------------------------------------- */
+/* Detalle del portafolio */
+
+
+.tabla-portafolio {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    color: rgba(107, 6, 6, 0.2);
+}
+
+
+.portafolio-detalle {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: rgba(224, 167, 226, 0.95);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    margin: 20px 0;
+}
+
+/* aca estan los encabezados de las tablas dinamicas */
+.tabla-portafolio thead {
+    background: linear-gradient(90deg, #c58181, #db7ed4, #c687d6, #c05fab, #d16fc1, #ff00ff);
+}
+
+.tabla-portafolio thead tr th {
+    padding: 18px 16px; 
+    text-align: left; 
+    font-weight: 600;
+    color: white; 
+
+}
+
+/* color de los fondos atras de las criptos*/
+.tabla-portafolio tbody tr.fila {
+    background: rgb(255, 255, 255);
+}
+
+.tabla_titulo {
+  margin-left: 20px;
+  color: #222;
+  font-size: 28px;
+}
+
+
+.fila {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+
+
+/* cada columna en especifica */
+.tb-nombre {
+    font-weight: 700;
+    color: #000000;
+}
+
+.tb-cantidad {
+    font-weight: 500;
+    color: #555
+}
+
+.tb-precio-compra,
+.tb-precio-actual {
+    font-weight: 600;
+    color: #333;
+}
+
+
+.tb-ganancia {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+
+.portafolio-detalle .tabla-titulo {
+    color: #be2424;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 30px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Estilo para la tabla  dinamica */
+
+
+
+.form-agregar-cripto-tabla input {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ffffff; 
+    color: #333;
+    font-size: 0.9em;
+    flex-grow: 1; 
+    max-width: 200px; 
+}
+
+.boton-agregar-tabla {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(90deg, #c58181, #db7ed4, #c687d6, #c05fab, #d16fc1, #ff00ff);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+
+
+.portafolio-sincripto-agregar {
+    text-align: center;
+    color: #475569;
+}
+
+.boton-volver-arriba {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff00ff, #d16fc1, #c05fab, #c687d6, #db7ed4, #c58181);
+    color: #ffffff;
+    font-weight: bold;
+    padding: 20px 26px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
